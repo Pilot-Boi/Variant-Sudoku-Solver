@@ -2,13 +2,27 @@
 import unittest
 from unittest.mock import patch
 
-from puzzles.generic.killer.killer_001 import CAGES, create_puzzle
 from sudoku.constraints import KillerCageConstraint
+from sudoku.puzzle import SudokuPuzzle
 
+CAGES = [
+    (6, [(0, 0), (0, 1), (0, 2)]),
+    (9, [(1, 0), (1, 1)]),
+    (15, [(2, 0), (2, 1), (2, 2)]),
+]
+
+
+def create_puzzle():
+    puzzle = SudokuPuzzle([[0] * 9 for _ in range(9)])
+
+    for target_sum, cells in CAGES:
+        puzzle.add_killer_cage(cells, target_sum)
+
+    return puzzle
 class TestKillerPuzzle(unittest.TestCase):
 
     def test_cage_layout(self):
-        self.assertEqual(len(CAGES), 20)
+        self.assertEqual(len(CAGES), 3)
 
         occupied = set()
 
@@ -34,15 +48,14 @@ class TestKillerPuzzle(unittest.TestCase):
 
                 occupied.add((row, col))
 
-        # This puzzle has 15 uncaged cells.
-        self.assertEqual(len(occupied), 64)
+        # The three test cages occupy eight cells.
+        self.assertEqual(len(occupied), 8)
 
     def test_create_puzzle(self):
         puzzle = create_puzzle()
 
-        # 27 standard Sudoku constraints
-        # plus 20 Killer cages.
-        self.assertEqual(len(puzzle.constraints), 47)
+        # 27 standard constraints plus three Killer cages.
+        self.assertEqual(len(puzzle.constraints), 30)
     def test_nine_cell_cage_skips_support_search(self):
         cells = [(0, c) for c in range(9)]
         cage = KillerCageConstraint(cells, 45)

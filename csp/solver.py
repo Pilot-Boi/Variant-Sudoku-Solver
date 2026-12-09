@@ -78,6 +78,10 @@ class CSPSolver:
         Other constraint types deliberately return no unsupported diagnosis.
         """
         from itertools import combinations
+        
+        if not self.trace_enabled:
+            return {}
+        
         if type(constraint).__name__ != "AllDifferentConstraint":
             return {"conflict_kind": "unclassified", "cells": [],
                     "message": "Constraint rejected this state; exact conflicting cells unavailable."}

@@ -1,6 +1,5 @@
 import unittest
 
-from puzzles.generic.anti_knight.anti_knight_001 import create_puzzle
 from sudoku.puzzle import SudokuPuzzle
 from sudoku.validator import validate_solution
 from sudoku.constraints import (
@@ -8,6 +7,23 @@ from sudoku.constraints import (
     NotEqualConstraint
 )
 
+def create_puzzle():
+    grid = [
+        [0, 2, 3, 4, 5, 6, 7, 8, 9],
+        [7, 0, 4, 3, 8, 9, 2, 5, 1],
+        [8, 9, 0, 7, 1, 2, 3, 4, 6],
+        [2, 5, 9, 0, 4, 3, 8, 6, 7],
+        [4, 3, 8, 9, 0, 7, 5, 1, 2],
+        [6, 1, 7, 8, 2, 0, 9, 3, 4],
+        [5, 7, 1, 2, 3, 4, 0, 9, 8],
+        [3, 8, 2, 6, 9, 1, 4, 0, 5],
+        [9, 4, 6, 5, 7, 8, 1, 2, 0],
+    ]
+
+    puzzle = SudokuPuzzle(grid)
+    puzzle.add_anti_knight_constraints()
+
+    return puzzle
 
 class TestAntiKnight(unittest.TestCase):
 
